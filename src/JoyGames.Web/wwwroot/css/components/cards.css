@@ -1,0 +1,87 @@
+﻿.jg-surface-panel {
+    background-color: var(--jg-surface);
+    border: 1px solid var(--jg-border);
+    border-radius: var(--jg-radius-lg);
+    padding: 1.5rem;
+}
+
+.jg-game-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--jg-surface-raised);
+    border: 1px solid var(--jg-border);
+    border-radius: var(--jg-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--jg-shadow-card);
+    transition: border-color var(--jg-transition-base), background-color var(--jg-transition-base);
+}
+
+    .jg-game-card:hover {
+        border-color: rgba(92, 182, 253, 0.45);
+    }
+
+.jg-game-cover-wrapper {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    background-color: var(--jg-surface);
+    overflow: hidden;
+}
+
+.jg-game-cover-wide {
+    aspect-ratio: 16 / 9;
+}
+
+.jg-game-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.jg-game-cover-wrapper.is-broken .jg-game-cover {
+    display: none;
+}
+
+.jg-game-cover-fallback {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+    color: var(--jg-text-muted);
+    background-color: var(--jg-surface);
+}
+
+.jg-game-cover-wrapper.is-broken .jg-game-cover-fallback {
+    display: flex;
+}
+
+.jg-game-card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.125rem;
+}
+
+.jg-game-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.jg-game-card-footer {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--jg-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}

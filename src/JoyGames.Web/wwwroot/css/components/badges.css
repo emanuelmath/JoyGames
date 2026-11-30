@@ -1,0 +1,41 @@
+﻿.jg-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--jg-radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 1px solid transparent;
+}
+
+.jg-badge-category {
+    background-color: rgba(54, 123, 255, 0.14);
+    border-color: rgba(54, 123, 255, 0.35);
+    color: var(--jg-cyan);
+}
+
+.jg-badge-neutral {
+    background-color: var(--jg-surface);
+    border-color: var(--jg-border-strong);
+    color: var(--jg-text-secondary);
+}
+
+.jg-badge-success {
+    background-color: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: var(--jg-success);
+}
+
+.jg-badge-warning {
+    background-color: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: var(--jg-warning);
+}
+
+.jg-badge-danger {
+    background-color: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: var(--jg-danger);
+}

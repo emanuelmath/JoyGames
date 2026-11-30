@@ -1,0 +1,55 @@
+﻿.jg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1.125rem;
+    border: 1px solid transparent;
+    border-radius: var(--jg-radius-md);
+    font-family: var(--jg-font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color var(--jg-transition-fast), border-color var(--jg-transition-fast), color var(--jg-transition-fast);
+}
+
+    .jg-btn:disabled,
+    .jg-btn[aria-disabled="true"] {
+        opacity: 0.55;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+.jg-btn-primary {
+    background-color: var(--jg-red);
+    color: var(--jg-text);
+}
+
+    .jg-btn-primary:hover {
+        background-color: var(--jg-red-hover);
+        color: var(--jg-text);
+    }
+
+.jg-btn-secondary {
+    background-color: var(--jg-blue);
+    color: var(--jg-text);
+}
+
+    .jg-btn-secondary:hover {
+        background-color: var(--jg-blue-hover);
+        color: var(--jg-text);
+    }
+
+.jg-btn-ghost {
+    background-color: var(--jg-surface-raised);
+    border-color: var(--jg-border-strong);
+    color: var(--jg-text);
+}
+
+    .jg-btn-ghost:hover {
+        background-color: rgba(245, 247, 252, 0.08);
+        border-color: var(--jg-cyan);
+        color: var(--jg-text);
+    }
