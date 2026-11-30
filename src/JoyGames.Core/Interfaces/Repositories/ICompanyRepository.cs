@@ -1,12 +1,10 @@
-﻿using JoyGames.Core.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using JoyGames.Core.Common;
+using JoyGames.Core.Entities;
 
 namespace JoyGames.Core.Interfaces.Repositories
 {
     public interface ICompanyRepository
     {
-        Task<int?> AddAsync(Company company);
+        Task<OperationResult> AddAsync(Company company);
     }
 }

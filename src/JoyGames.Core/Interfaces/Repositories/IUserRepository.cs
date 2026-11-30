@@ -1,13 +1,11 @@
-﻿using JoyGames.Core.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using JoyGames.Core.Common;
+using JoyGames.Core.Entities;
 
 namespace JoyGames.Core.Interfaces.Repositories
 {
     public interface IUserRepository
     {
-        Task<Guid?> AddAsync(User user);
-        Task<Guid?> UpdateAsync(User user);
+        Task<OperationResult> AddAsync(User user);
+        Task<OperationResult> UpdateAsync(User user);
     }
 }
