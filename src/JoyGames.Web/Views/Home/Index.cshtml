@@ -1,59 +1,62 @@
 ﻿@{
     ViewData["Title"] = "Inicio";
+
+    var featuredGames = new List<GameCardViewModel>
+    {
+        new()
+        {
+            Id = Guid.CreateVersion7(),
+            Title = "Super Mario Odyssey",
+            Description = "Aventura de plataformas en 3D a través de distintos reinos junto a Cappy.",
+            CategoryName = "Plataformas",
+            CompanyName = "Nintendo",
+            ReleaseDate = new DateTime(2017, 10, 27),
+            SoldCopies = 28500000
+        },
+        new()
+        {
+            Id = Guid.CreateVersion7(),
+            Title = "The Legend of Zelda: Breath of the Wild",
+            Description = "Exploración de mundo abierto en Hyrule con físicas emergentes y santuarios.",
+            CategoryName = "Aventura",
+            CompanyName = "Nintendo",
+            ReleaseDate = new DateTime(2017, 3, 3),
+            SoldCopies = 32290000
+        }
+    };
 }
 
 <section class="jg-surface-panel mb-4">
     <div class="row align-items-center g-4">
         <div class="col-lg-8">
-            <span class="jg-badge jg-badge-category mb-3">
-                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                <span>Plataforma de catálogo</span>
-            </span>
-            <h1 class="jg-title-hero">Explora y gestiona el universo de JoyGames</h1>
+            <h1 class="jg-title-hero">¡Bienvenido al mejor sitio web del gaming!</h1>
             <p class="jg-subtitle">
-                Base visual preparada para conectar el catálogo, fichas de videojuegos, compañías desarrolladoras y categorías.
+                JoyGames es el mejor catálogo de videojuegos, donde puedes encontrar tus títulos favoritos y la compañía que los creó.
             </p>
         </div>
         <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
             <a class="jg-btn jg-btn-primary" asp-controller="Home" asp-action="Index">
-                <i class="fa-solid fa-grid-2" aria-hidden="true"></i>
+                <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
                 <span>Explorar catálogo</span>
             </a>
         </div>
     </div>
 </section>
 
-<section aria-labelledby="jg-preview-heading">
+<section aria-labelledby="jg-featured-heading">
     <div class="d-flex align-items-center justify-content-between mb-3">
         <div>
-            <h2 id="jg-preview-heading" class="jg-title-section">Vista previa de tarjeta de videojuego</h2>
-            <p class="jg-subtitle">Verificación de proporciones de portada, estado de imagen ausente y jerarquía visual.</p>
+            <h2 id="jg-featured-heading" class="jg-title-section">Lanzamientos destacados</h2>
+            <p class="jg-subtitle">Explora algunos de los títulos más populares del catálogo.</p>
         </div>
     </div>
 
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-        <div class="col">
-            <article class="jg-game-card">
-                <div class="jg-game-cover-wrapper is-broken">
-                    <img class="jg-game-cover" src="" alt="" />
-                    <div class="jg-game-cover-fallback">
-                        <i class="fa-solid fa-image fa-2x" aria-hidden="true"></i>
-                        <span class="jg-meta-text">Portada pendiente</span>
-                    </div>
-                </div>
-                <div class="jg-game-card-body">
-                    <div class="jg-game-card-meta">
-                        <span class="jg-badge jg-badge-category">Categoría</span>
-                        <span class="jg-badge jg-badge-neutral">Compañía</span>
-                    </div>
-                    <h3 class="jg-title-card">Título del videojuego</h3>
-                    <p class="jg-subtitle">Estructura base lista para enlazar el ViewModel real desde la capa de aplicación.</p>
-                    <div class="jg-game-card-footer">
-                        <span class="jg-meta-text">Lanzamiento</span>
-                        <a class="jg-btn jg-btn-ghost" asp-controller="Home" asp-action="Index">Detalle</a>
-                    </div>
-                </div>
-            </article>
-        </div>
+        @foreach (var game in featuredGames)
+        {
+            <div class="col">
+                <partial name="_GameCard" model="game" />
+            </div>
+        }
     </div>
 </section>

@@ -1,0 +1,20 @@
+﻿@model EmptyStateViewModel
+
+<div class="jg-surface-panel text-center py-5">
+    <div class="mb-3 text-secondary">
+        <i class="@Model.IconCss fa-2x" aria-hidden="true"></i>
+    </div>
+    <h2 class="jg-title-section">@Model.Title</h2>
+    <p class="jg-subtitle mx-auto mb-4">@Model.Description</p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ButtonText) &&
+         !string.IsNullOrWhiteSpace(Model.ControllerName) &&
+         !string.IsNullOrWhiteSpace(Model.ActionName))
+    {
+        <a class="jg-btn jg-btn-primary"
+           asp-controller="@Model.ControllerName"
+           asp-action="@Model.ActionName">
+            @Model.ButtonText
+        </a>
+    }
+</div>

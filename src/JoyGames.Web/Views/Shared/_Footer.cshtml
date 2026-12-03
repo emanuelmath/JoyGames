@@ -1,13 +1,46 @@
 ﻿<footer class="jg-footer">
-    <div class="container jg-footer-inner">
-        <div>
-            <span>JoyGames</span>
-            <span class="jg-meta-text ms-2">Catálogo y gestión de videojuegos</span>
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-12 col-md-5">
+                <a class="jg-brand mb-2" asp-controller="Home" asp-action="Index" aria-label="JoyGames Inicio">
+                    <i class="fa-solid fa-gamepad jg-brand-icon" aria-hidden="true"></i>
+                    <span class="jg-brand-wordmark">
+                        <span class="jg-brand-joy">Joy</span><span class="jg-brand-games">Games</span>
+                    </span>
+                </a>
+                <p class="jg-subtitle mt-2">Catálogo y gestión de videojuegos.</p>
+                <p class="jg-meta-text mt-2 mb-0">&copy; @DateTime.UtcNow.Year JoyGames</p>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <h2 class="jg-footer-heading">Plataforma</h2>
+                <ul class="jg-footer-links">
+                    <li>
+                        <a asp-controller="Home" asp-action="Index">Inicio</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <h2 class="jg-footer-heading">Comunidad</h2>
+                <ul class="jg-social-list">
+                    <li>
+                        <a class="jg-social-link" href="#" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="jg-social-link" href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="jg-social-link" href="#" aria-label="TikTok">
+                            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
-        <ul class="jg-footer-links">
-            <li>
-                <a asp-controller="Home" asp-action="Index">Inicio</a>
-            </li>
-        </ul>
     </div>
 </footer>

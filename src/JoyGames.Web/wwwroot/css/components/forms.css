@@ -1,0 +1,86 @@
+﻿.jg-form-card {
+    background-color: var(--jg-surface);
+    border: 1px solid var(--jg-border);
+    border-top-color: var(--jg-border-highlight);
+    border-radius: var(--jg-radius-lg);
+    padding: 1.75rem;
+}
+
+.jg-form-auth {
+    max-width: 28rem;
+    margin-inline: auto;
+}
+
+.jg-form-register {
+    max-width: 38rem;
+    margin-inline: auto;
+}
+
+.jg-input {
+    background-color: var(--jg-bg);
+    border: 1px solid var(--jg-border-strong);
+    color: var(--jg-text);
+    border-radius: var(--jg-radius-md);
+    transition: border-color var(--jg-transition-fast), box-shadow var(--jg-transition-fast);
+}
+
+    .jg-input:focus {
+        background-color: var(--jg-bg);
+        border-color: var(--jg-cyan);
+        color: var(--jg-text);
+        box-shadow: 0 0 0 0.2rem rgba(92, 182, 253, 0.2);
+    }
+
+.form-floating > .jg-input ~ label {
+    color: var(--jg-text-muted);
+}
+
+.form-floating > .jg-input:focus ~ label,
+.form-floating > .jg-input:not(:placeholder-shown) ~ label {
+    color: var(--jg-cyan);
+}
+
+.jg-upload-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    width: 100%;
+    max-width: 15rem;
+    aspect-ratio: 3 / 4;
+    margin-inline: auto;
+    padding: 1rem;
+    background-color: var(--jg-bg);
+    border: 2px dashed var(--jg-border-strong);
+    border-radius: var(--jg-radius-lg);
+    color: var(--jg-text-muted);
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color var(--jg-transition-fast), background-color var(--jg-transition-fast), color var(--jg-transition-fast);
+}
+
+    .jg-upload-dropzone:hover {
+        background-color: rgba(92, 182, 253, 0.05);
+        border-color: var(--jg-cyan);
+        color: var(--jg-cyan);
+    }
+
+.jg-upload-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.field-validation-error {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--jg-danger);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.input-validation-error {
+    border-color: var(--jg-danger);
+}

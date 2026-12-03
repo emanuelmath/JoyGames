@@ -1,0 +1,50 @@
+﻿@model GameCardViewModel
+@{
+    var hasCover = !string.IsNullOrWhiteSpace(Model.ImageUrl);
+}
+
+<article class="jg-game-card">
+    <div class="jg-game-cover-wrapper @(hasCover ? string.Empty : "is-broken")">
+        @if (hasCover)
+        {
+            <img class="jg-game-cover"
+                 src="@Model.ImageUrl"
+                 alt="Portada de @Model.Title"
+                 loading="lazy" />
+        }
+        <div class="jg-game-cover-fallback">
+            <i class="fa-solid fa-image fa-2x" aria-hidden="true"></i>
+            <span class="jg-meta-text">Sin portada</span>
+        </div>
+    </div>
+
+    <div class="jg-game-card-body">
+        <div class="jg-game-card-meta">
+            @if (!string.IsNullOrWhiteSpace(Model.CategoryName))
+            {
+                <span class="jg-badge jg-badge-category">@Model.CategoryName</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.CompanyName))
+            {
+                <span class="jg-badge jg-badge-neutral">@Model.CompanyName</span>
+            }
+        </div>
+
+        <h3 class="jg-title-card jg-game-card-title">@Model.Title</h3>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p class="jg-subtitle jg-game-card-summary">@Model.Description</p>
+        }
+
+        <div class="jg-game-card-footer">
+            <span class="jg-meta-text">@Model.ReleaseDate.ToString("dd/MM/yyyy")</span>
+            <a class="jg-btn jg-btn-ghost"
+               asp-controller="Home"
+               asp-action="Index"
+               asp-route-id="@Model.Id">
+                Detalle
+            </a>
+        </div>
+    </div>
+</article>

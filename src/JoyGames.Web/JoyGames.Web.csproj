@@ -5,6 +5,14 @@
     <ProjectReference Include="..\JoyGames.Infrastructure\JoyGames.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\fonts\outfit\" />
+    <Folder Include="wwwroot\lib\fontawesome\css\" />
+    <Folder Include="wwwroot\lib\fontawesome\webfonts\" />
+    <Folder Include="wwwroot\lib\toastr\css\" />
+    <Folder Include="wwwroot\lib\toastr\js\" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

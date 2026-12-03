@@ -43,13 +43,13 @@
     }
 
 .jg-btn-ghost {
-    background-color: var(--jg-surface-raised);
+    background-color: var(--jg-slate);
     border-color: var(--jg-border-strong);
     color: var(--jg-text);
 }
 
     .jg-btn-ghost:hover {
-        background-color: rgba(245, 247, 252, 0.08);
+        background-color: var(--jg-slate-hover);
         border-color: var(--jg-cyan);
         color: var(--jg-text);
     }

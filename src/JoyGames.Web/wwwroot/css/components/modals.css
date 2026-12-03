@@ -1,0 +1,28 @@
+﻿.jg-modal .modal-content {
+    background-color: var(--jg-surface-raised);
+    border: 1px solid var(--jg-border-strong);
+    border-top-color: var(--jg-border-highlight);
+    border-radius: var(--jg-radius-lg);
+    color: var(--jg-text);
+    box-shadow: var(--jg-shadow-card);
+}
+
+.jg-modal .modal-header {
+    border-bottom: 1px solid var(--jg-border);
+    padding: 1.125rem 1.5rem;
+}
+
+.jg-modal .modal-title {
+    color: var(--jg-text);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.jg-modal .modal-body {
+    padding: 1.5rem;
+}
+
+.jg-modal .modal-footer {
+    border-top: 1px solid var(--jg-border);
+    padding: 1rem 1.5rem;
+}

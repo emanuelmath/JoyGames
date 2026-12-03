@@ -1,11 +1,11 @@
 ﻿<header class="jg-header">
     <nav class="navbar navbar-expand-lg navbar-dark py-2" aria-label="Navegación principal">
         <div class="container">
-            <a class="jg-brand" asp-controller="Home" asp-action="Index">
-                <span class="jg-brand-icon" aria-hidden="true">
-                    <i class="fa-solid fa-gamepad"></i>
+            <a class="jg-brand" asp-controller="Home" asp-action="Index" aria-label="JoyGames Inicio">
+                <i class="fa-solid fa-gamepad jg-brand-icon" aria-hidden="true"></i>
+                <span class="jg-brand-wordmark">
+                    <span class="jg-brand-joy">Joy</span><span class="jg-brand-games">Games</span>
                 </span>
-                <span>Joy<span class="jg-brand-accent">Games</span></span>
             </a>
 
             <button class="navbar-toggler jg-navbar-toggler"
@@ -19,14 +19,18 @@
             </button>
 
             <div class="collapse navbar-collapse" id="jgMainNavbar">
-                <ul class="navbar-nav ms-auto align-items-lg-center jg-nav-list">
+                <ul class="navbar-nav mx-auto align-items-lg-center jg-nav-list">
                     <li class="nav-item">
-                        <a class="jg-nav-link" asp-controller="Home" asp-action="Index">
-                            <i class="fa-solid fa-compass" aria-hidden="true"></i>
-                            <span>Inicio</span>
-                        </a>
+                        <a class="jg-nav-link" asp-controller="Home" asp-action="Index">Inicio</a>
                     </li>
                 </ul>
+
+                <div class="jg-header-actions">
+                    <a class="jg-btn jg-btn-ghost" asp-controller="Home" asp-action="Index">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <span>Buscar</span>
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
