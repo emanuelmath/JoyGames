@@ -64,7 +64,7 @@ The solution is split into independent projects (`.csproj`) following **Clean Ar
 ├── 📁 src/
 │   ├── 🧠 JoyGames.Core/            # Domain layer (Pure C#, no external dependencies)
 │   │   ├── Common/                  # Shared helpers (OperationResult)
-│   │   ├── Entities/                # Juego, Usuario, Categoria, Companhia, Solicitud, Contacto
+│   │   ├── Entities/                # Game, User, Category, Company, Contact, Role, State
 │   │   └── Interfaces/              # Repository and Service contracts
 │   │
 │   ├── ⚙️ JoyGames.Infrastructure/  # Data access & external services
@@ -73,7 +73,7 @@ The solution is split into independent projects (`.csproj`) following **Clean Ar
 │   │   └── Services/                # SMTP email, BCrypt hasher, Local & Cloudinary storage
 │   │
 │   └── 🌐 JoyGames.Web/             # Presentation layer (ASP.NET Core MVC)
-│       ├── Controllers/             # Home, Juego, Usuario, Solicitud controllers
+│       ├── Controllers/             # Home, Game, User, Request controllers
 │       ├── Extensions/              # TempData and ClaimsPrincipal helpers
 │       ├── ViewModels/              # Typed models for views and forms
 │       ├── Views/                   # Razor Views with Bootstrap 5 (Dark Theme)
