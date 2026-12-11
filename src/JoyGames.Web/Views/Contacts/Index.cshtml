@@ -1,0 +1,98 @@
+﻿@using JoyGames.Core.Enums
+@model IReadOnlyList<ContactItemViewModel>
+@{
+    ViewData["Title"] = "Bandeja de contacto";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/admin.css" asp-append-version="true" />
+}
+
+<section class="jg-admin-header">
+    <div>
+        <h1 class="jg-title-hero mb-1">Mensajes de contacto</h1>
+        <p class="jg-subtitle mb-0">Consultas y solicitudes recibidas desde el formulario público.</p>
+    </div>
+</section>
+
+<section class="jg-surface-panel">
+    <div class="table-responsive">
+        <table id="jgContactsTable" class="table align-middle w-100" data-jg-datatable>
+            <thead>
+                <tr>
+                    <th>Correo</th>
+                    <th>Mensaje</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th data-orderable="false" data-searchable="false">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var contact in Model)
+                {
+                    var isAnswered = contact.State == ContactState.Answered;
+                    <tr>
+                        <td class="fw-semibold">@contact.Email</td>
+                        <td>
+                            <div class="jg-message-preview">@contact.Message</div>
+                        </td>
+                        <td>@contact.SentAt.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <span class="jg-badge @(isAnswered ? "jg-badge-success" : "jg-badge-warning")"
+                                  data-jg-contact-state>
+                                @(isAnswered ? "Respondido" : "Pendiente")
+                            </span>
+                        </td>
+                        <td>
+                            <div class="jg-table-actions">
+                                <button class="jg-btn jg-btn-ghost jg-btn-icon"
+                                        type="button"
+                                        title="Leer mensaje"
+                                        data-jg-read-contact
+                                        data-contact-email="@contact.Email"
+                                        data-contact-date="@contact.SentAt.ToString("dd/MM/yyyy HH:mm")"
+                                        data-contact-message="@contact.Message">
+                                    <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+                                </button>
+                                @if (!isAnswered)
+                                {
+                                    <button class="jg-btn jg-btn-ghost jg-btn-icon text-success"
+                                            type="button"
+                                            title="Marcar como respondido"
+                                            data-jg-answer-contact
+                                            data-contact-id="@contact.Id"
+                                            data-answer-url="@Url.Action("MarkAnswered", "Contacts")">
+                                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                    </button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="modal fade" id="jgContactDetailModal" tabindex="-1" aria-labelledby="jgContactModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content jg-modal-content">
+            <div class="modal-header jg-modal-header">
+                <h2 class="modal-title jg-title-card" id="jgContactModalTitle">Detalle del mensaje</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-1"><strong id="jgContactModalEmail"></strong></p>
+                <p class="jg-meta-text mb-3" id="jgContactModalDate"></p>
+                <p class="mb-0" id="jgContactModalMessage"></p>
+            </div>
+            <div class="modal-footer jg-modal-footer">
+                <button type="button" class="jg-btn jg-btn-ghost" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/contacts-admin.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,114 @@
+﻿@model GameFormViewModel
+@{
+    var hasCover = !string.IsNullOrWhiteSpace(Model.ImageUrl);
+}
+
+<div class="jg-game-form-grid">
+    <div class="jg-surface-panel">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        @if (Model.IsEditMode)
+        {
+            <input type="hidden" asp-for="Id" />
+        }
+
+        <div class="row g-3">
+            <div class="col-12">
+                <label class="form-label" asp-for="Title">Título del videojuego</label>
+                <input class="form-control jg-input" asp-for="Title" placeholder="Ej. Super Mario Odyssey" />
+                <span class="text-danger small" asp-validation-for="Title"></span>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label" asp-for="Description">Descripción</label>
+                <textarea class="form-control jg-input"
+                          asp-for="Description"
+                          rows="4"
+                          placeholder="Sinopsis, mecánicas principales y contexto del juego..."></textarea>
+                <span class="text-danger small" asp-validation-for="Description"></span>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label class="form-label" asp-for="CategoryId">Categoría</label>
+                <select class="form-select jg-input" asp-for="CategoryId" asp-items="Model.Categories"></select>
+                <span class="text-danger small" asp-validation-for="CategoryId"></span>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label class="form-label" asp-for="CompanyId">Compañía desarrolladora</label>
+                <select class="form-select jg-input" asp-for="CompanyId" asp-items="Model.Companies">
+                    <option value="0">Selecciona una compañía</option>
+                </select>
+                <span class="text-danger small" asp-validation-for="CompanyId"></span>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label class="form-label" asp-for="ReleaseDate">Fecha de lanzamiento</label>
+                <input class="form-control jg-input" asp-for="ReleaseDate" type="date" />
+                <span class="text-danger small" asp-validation-for="ReleaseDate"></span>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label class="form-label" asp-for="SoldCopies">Copias vendidas</label>
+                <input class="form-control jg-input" asp-for="SoldCopies" type="number" min="0" step="1" />
+                <span class="text-danger small" asp-validation-for="SoldCopies"></span>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label" asp-for="CoverFile">Portada (archivo de imagen)</label>
+                <div class="jg-upload-dropzone">
+                    <input class="form-control jg-input" asp-for="CoverFile" type="file" accept="image/png,image/jpeg,image/webp" />
+                    <span class="jg-meta-text d-block mt-2">Formato recomendado 3:4 (PNG, JPG o WebP).</span>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label" asp-for="ImageUrl">URL de portada (opcional)</label>
+                <input class="form-control jg-input" asp-for="ImageUrl" placeholder="https://..." />
+                <span class="text-danger small" asp-validation-for="ImageUrl"></span>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label" asp-for="TrailerUrl">Tráiler de YouTube</label>
+                <input class="form-control jg-input"
+                       asp-for="TrailerUrl"
+                       placeholder="https://www.youtube.com/watch?v=... o https://www.youtube.com/embed/..." />
+                <span class="jg-meta-text d-block mt-1">Se deben utilizar solamente una url con formato "embed" de YouTube.</span>
+                <span class="text-danger small" asp-validation-for="TrailerUrl"></span>
+            </div>
+
+            <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                <button class="jg-btn jg-btn-primary" type="submit">
+                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                    <span>@(Model.IsEditMode ? "Guardar cambios" : "Registrar videojuego")</span>
+                </button>
+                <a class="jg-btn jg-btn-ghost" asp-controller="Games" asp-action="Index">Cancelar</a>
+            </div>
+        </div>
+    </div>
+
+    <aside class="jg-preview-panel" aria-label="Vista previa multimedia">
+        <div>
+            <h2 class="jg-title-card mb-2">Vista previa de portada</h2>
+            <div class="jg-cover-preview-box">
+                <div id="jgCoverPreviewWrapper" class="jg-game-cover-wrapper @(hasCover ? string.Empty : "is-broken")">
+                    <img id="jgCoverPreviewImg"
+                         class="jg-game-cover @(hasCover ? string.Empty : "d-none")"
+                         src="@Model.ImageUrl"
+                         alt="Vista previa de portada" />
+                    <div class="jg-game-cover-fallback">
+                        <i class="fa-solid fa-image fa-2x" aria-hidden="true"></i>
+                        <span class="jg-meta-text">Sin portada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="jg-title-card mb-2">Vista previa de tráiler</h2>
+            <div id="jgTrailerPreviewBox" class="jg-trailer-preview-box">
+                <span>Pega un enlace de YouTube para previsualizar el tráiler.</span>
+            </div>
+        </div>
+    </aside>
+</div>

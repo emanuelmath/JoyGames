@@ -1,0 +1,84 @@
+﻿@model CatalogViewModel
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/catalog.css" asp-append-version="true" />
+}
+
+<section class="mb-4">
+    <h1 class="jg-title-hero">Catálogo de videojuegos</h1>
+    <p class="jg-subtitle">Filtra por título, categoría, compañía desarrolladora u orden de lanzamiento.</p>
+</section>
+
+<section class="jg-catalog-toolbar mb-4" aria-label="Filtros de catálogo">
+    <form id="jgCatalogFilterForm" asp-controller="Catalog" asp-action="Index" method="get">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-4">
+                <label class="jg-filter-label" for="SearchTerm">Buscar título o estudio</label>
+                <input class="form-control jg-input"
+                       type="search"
+                       id="SearchTerm"
+                       name="SearchTerm"
+                       value="@Model.Filter.SearchTerm"
+                       placeholder="Ej. Mario, Zelda, Nintendo..."
+                       autocomplete="off" />
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <label class="jg-filter-label" for="CategoryId">Categoría</label>
+                <select class="form-select jg-input"
+                        id="CategoryId"
+                        name="CategoryId"
+                        asp-items="Model.Categories"
+                        data-jg-autosubmit>
+                    <option value="">Todas las categorías</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <label class="jg-filter-label" for="CompanyId">Desarrolladora</label>
+                <select class="form-select jg-input"
+                        id="CompanyId"
+                        name="CompanyId"
+                        asp-items="Model.Companies"
+                        data-jg-autosubmit>
+                    <option value="">Todas las compañías</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-2">
+                <label class="jg-filter-label" for="SortBy">Ordenar por</label>
+                <select class="form-select jg-input"
+                        id="SortBy"
+                        name="SortBy"
+                        asp-items="Model.SortOptions"
+                        data-jg-autosubmit>
+                </select>
+            </div>
+
+            <div class="col-12 d-flex flex-wrap gap-2">
+                <button class="jg-btn jg-btn-primary" type="submit">
+                    <i class="fa-solid fa-filter" aria-hidden="true"></i>
+                    <span>Aplicar filtros</span>
+                </button>
+
+                <a id="jgClearFiltersBtn"
+                   class="jg-btn jg-btn-ghost @(Model.Filter.HasActiveFilters ? string.Empty : "d-none")"
+                   asp-controller="Catalog"
+                   asp-action="Index">
+                    Limpiar filtros
+                </a>
+            </div>
+        </div>
+    </form>
+</section>
+
+<div id="jgCatalogResults" aria-live="polite">
+    <partial name="_CatalogResults" model="Model" />
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/catalog.js" asp-append-version="true"></script>
+}

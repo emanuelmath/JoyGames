@@ -1,6 +1,8 @@
-using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using JoyGames.Web.Models;
+using JoyGames.Web.Models.ViewModels;
+using JoyGames.Web.Services;
+using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 
 namespace JoyGames.Web.Controllers;
 
@@ -8,7 +10,14 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        return View();
+        var viewModel = new HomeViewModel
+        {
+            SpotlightGame = SampleCatalogProvider.GetSpotlight(),
+            RecentGames = SampleCatalogProvider.GetRecentCards(),
+            Categories = SampleCatalogProvider.GetCategories()
+        };
+
+        return View(viewModel);
     }
 
     public IActionResult Privacy()

@@ -1,0 +1,43 @@
+﻿@model ContactFormViewModel
+@{
+    ViewData["Title"] = "Contacto";
+}
+
+<section class="row justify-content-center">
+    <div class="col-12 col-lg-7">
+        <header class="mb-4">
+            <h1 class="jg-title-hero">Contacto y solicitudes</h1>
+            <p class="jg-subtitle">Envíanos sugerencias de videojuegos, reportes o consultas sobre el catálogo.</p>
+        </header>
+
+        <div class="jg-surface-panel">
+            <form asp-controller="Contacts" asp-action="Send" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Email">Correo electrónico</label>
+                    <input class="form-control jg-input" asp-for="Email" type="email" placeholder="tu.correo@ejemplo.com" />
+                    <span class="text-danger small" asp-validation-for="Email"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label" asp-for="Message">Mensaje</label>
+                    <textarea class="form-control jg-input"
+                              asp-for="Message"
+                              rows="5"
+                              placeholder="Escribe tu consulta o el título que te gustaría ver en JoyGames..."></textarea>
+                    <span class="text-danger small" asp-validation-for="Message"></span>
+                </div>
+
+                <button class="jg-btn jg-btn-primary" type="submit">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    <span>Enviar mensaje</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

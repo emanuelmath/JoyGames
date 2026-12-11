@@ -1,0 +1,93 @@
+﻿@model IReadOnlyList<CategoryItemViewModel>
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/admin.css" asp-append-version="true" />
+}
+
+<section class="jg-admin-header">
+    <div>
+        <h1 class="jg-title-hero mb-1">Categorías</h1>
+        <p class="jg-subtitle mb-0">Clasificación de géneros disponibles en el catálogo.</p>
+    </div>
+    <button id="jgNewCategoryBtn" class="jg-btn jg-btn-primary" type="button">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span>Nueva categoría</span>
+    </button>
+</section>
+
+<section class="jg-surface-panel">
+    <div class="table-responsive">
+        <table id="jgCategoriesTable" class="table align-middle w-100" data-jg-datatable>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Videojuegos</th>
+                    <th data-orderable="false" data-searchable="false">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td>@category.Id</td>
+                        <td class="fw-semibold">@category.Name</td>
+                        <td><span class="jg-badge jg-badge-category">@category.GameCount</span></td>
+                        <td>
+                            <div class="jg-table-actions">
+                                <button class="jg-btn jg-btn-ghost jg-btn-icon"
+                                        type="button"
+                                        title="Editar"
+                                        data-jg-edit-category
+                                        data-category-id="@category.Id"
+                                        data-category-name="@category.Name">
+                                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                                </button>
+                                <button class="jg-btn jg-btn-ghost jg-btn-icon text-danger"
+                                        type="button"
+                                        title="Eliminar"
+                                        data-jg-delete-category
+                                        data-category-id="@category.Id"
+                                        data-category-name="@category.Name"
+                                        data-delete-url="@Url.Action("Delete", "Categories")">
+                                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="modal fade" id="jgCategoryModal" tabindex="-1" aria-labelledby="jgCategoryModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content jg-modal-content">
+            <form asp-controller="Categories" asp-action="Save" method="post">
+                <div class="modal-header jg-modal-header">
+                    <h2 class="modal-title jg-title-card" id="jgCategoryModalTitle">Nueva categoría</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="CategoryId" name="Id" value="0" />
+                    <div class="mb-0">
+                        <label class="form-label" for="CategoryName">Nombre de la categoría</label>
+                        <input class="form-control jg-input" id="CategoryName" name="Name" required maxlength="100" />
+                    </div>
+                </div>
+                <div class="modal-footer jg-modal-footer">
+                    <button type="button" class="jg-btn jg-btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="jg-btn jg-btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/categories.js" asp-append-version="true"></script>
+}

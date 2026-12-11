@@ -1,0 +1,116 @@
+﻿@model GameDetailsViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var hasCover = !string.IsNullOrWhiteSpace(Model.ImageUrl);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/game-details.css" asp-append-version="true" />
+}
+
+<nav class="jg-breadcrumb" aria-label="Ruta de navegación">
+    <a asp-controller="Home" asp-action="Index">Inicio</a>
+    <span aria-hidden="true">/</span>
+    <a asp-controller="Catalog" asp-action="Index">Catálogo</a>
+    <span aria-hidden="true">/</span>
+    <span>@Model.Title</span>
+</nav>
+
+<article class="jg-details-grid mb-5">
+    <aside class="jg-details-sidebar">
+        <div class="jg-details-cover-card">
+            <div class="jg-game-cover-wrapper @(hasCover ? string.Empty : "is-broken")">
+                @if (hasCover)
+                {
+                    <img class="jg-game-cover"
+                         src="@Model.ImageUrl"
+                         alt="Portada de @Model.Title" />
+                }
+                <div class="jg-game-cover-fallback">
+                    <i class="fa-solid fa-image fa-2x" aria-hidden="true"></i>
+                    <span class="jg-meta-text">Sin portada</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="jg-spec-card">
+            <h2 class="jg-title-card mb-3">Ficha técnica</h2>
+            <dl class="jg-spec-list">
+                <div class="jg-spec-item">
+                    <dt class="jg-spec-term">Desarrolladora</dt>
+                    <dd class="jg-spec-value">@Model.CompanyName</dd>
+                </div>
+                <div class="jg-spec-item">
+                    <dt class="jg-spec-term">Categoría</dt>
+                    <dd class="jg-spec-value">@Model.CategoryName</dd>
+                </div>
+                <div class="jg-spec-item">
+                    <dt class="jg-spec-term">Lanzamiento</dt>
+                    <dd class="jg-spec-value">@Model.ReleaseDate.ToString("dd/MM/yyyy")</dd>
+                </div>
+                <div class="jg-spec-item">
+                    <dt class="jg-spec-term">Copias vendidas</dt>
+                    <dd class="jg-spec-value">@Model.SoldCopies.ToString("N0")</dd>
+                </div>
+            </dl>
+        </div>
+    </aside>
+
+    <div class="jg-details-main">
+        <header class="jg-surface-panel">
+            <div class="jg-game-card-meta mb-3">
+                <a class="jg-badge jg-badge-category"
+                   asp-controller="Catalog"
+                   asp-action="Index"
+                   asp-route-categoryId="@Model.CategoryId">
+                    @Model.CategoryName
+                </a>
+                <a class="jg-badge jg-badge-neutral"
+                   asp-controller="Catalog"
+                   asp-action="Index"
+                   asp-route-companyId="@Model.CompanyId">
+                    @Model.CompanyName
+                </a>
+            </div>
+
+            <h1 class="jg-title-hero mb-3">@Model.Title</h1>
+            <p class="jg-details-synopsis">@Model.Description</p>
+        </header>
+
+        @if (Model.HasValidTrailer)
+        {
+            <section aria-labelledby="jg-trailer-heading">
+                <h2 id="jg-trailer-heading" class="jg-title-section mb-3">Tráiler oficial</h2>
+                <div class="jg-trailer-frame">
+                    <iframe src="@Model.TrailerUrl"
+                            title="Tráiler de @Model.Title"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen
+                            loading="lazy"></iframe>
+                </div>
+            </section>
+        }
+    </div>
+</article>
+
+@if (Model.RelatedGames.Count > 0)
+{
+    <section aria-labelledby="jg-related-heading">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <div>
+                <h2 id="jg-related-heading" class="jg-title-section">Títulos relacionados</h2>
+                <p class="jg-subtitle">Otros videojuegos en la categoría @Model.CategoryName.</p>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            @foreach (var relatedGame in Model.RelatedGames)
+            {
+                <div class="col">
+                    <partial name="_GameCard" model="relatedGame" />
+                </div>
+            }
+        </div>
+    </section>
+}

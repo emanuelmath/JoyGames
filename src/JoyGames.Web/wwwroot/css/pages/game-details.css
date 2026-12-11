@@ -1,0 +1,120 @@
+﻿.jg-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--jg-text-muted);
+}
+
+    .jg-breadcrumb a {
+        color: var(--jg-text-secondary);
+    }
+
+        .jg-breadcrumb a:hover {
+            color: var(--jg-cyan);
+        }
+
+.jg-details-grid {
+    display: grid;
+    grid-template-columns: 18.5rem 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.jg-details-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.jg-details-cover-card {
+    border: 1px solid var(--jg-border);
+    border-radius: var(--jg-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--jg-shadow-card);
+}
+
+.jg-spec-card {
+    background-color: var(--jg-surface);
+    border: 1px solid var(--jg-border);
+    border-radius: var(--jg-radius-lg);
+    padding: 1.25rem;
+}
+
+.jg-spec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin: 0;
+}
+
+.jg-spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--jg-border);
+}
+
+    .jg-spec-item:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+.jg-spec-term {
+    color: var(--jg-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.jg-spec-value {
+    margin: 0;
+    color: var(--jg-text);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.jg-details-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.jg-details-synopsis {
+    color: var(--jg-text-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.jg-trailer-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: var(--jg-bg);
+    border: 1px solid var(--jg-border);
+    border-radius: var(--jg-radius-lg);
+    overflow: hidden;
+}
+
+    .jg-trailer-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+@media (max-width: 991.98px) {
+    .jg-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jg-details-cover-card {
+        max-width: 18rem;
+    }
+}

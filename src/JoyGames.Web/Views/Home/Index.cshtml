@@ -1,58 +1,93 @@
-﻿@{
+﻿@model HomeViewModel
+@{
     ViewData["Title"] = "Inicio";
-
-    var featuredGames = new List<GameCardViewModel>
-    {
-        new()
-        {
-            Id = Guid.CreateVersion7(),
-            Title = "Super Mario Odyssey",
-            Description = "Aventura de plataformas en 3D a través de distintos reinos junto a Cappy.",
-            CategoryName = "Plataformas",
-            CompanyName = "Nintendo",
-            ReleaseDate = new DateTime(2017, 10, 27),
-            SoldCopies = 28500000
-        },
-        new()
-        {
-            Id = Guid.CreateVersion7(),
-            Title = "The Legend of Zelda: Breath of the Wild",
-            Description = "Exploración de mundo abierto en Hyrule con físicas emergentes y santuarios.",
-            CategoryName = "Aventura",
-            CompanyName = "Nintendo",
-            ReleaseDate = new DateTime(2017, 3, 3),
-            SoldCopies = 32290000
-        }
-    };
 }
 
-<section class="jg-surface-panel mb-4">
-    <div class="row align-items-center g-4">
-        <div class="col-lg-8">
-            <h1 class="jg-title-hero">¡Bienvenido al mejor sitio web del gaming!</h1>
-            <p class="jg-subtitle">
-                JoyGames es el mejor catálogo de videojuegos, donde puedes encontrar tus títulos favoritos y la compañía que los creó.
-            </p>
-        </div>
-        <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
-            <a class="jg-btn jg-btn-primary" asp-controller="Home" asp-action="Index">
-                <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
-                <span>Explorar catálogo</span>
-            </a>
-        </div>
-    </div>
-</section>
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/home.css" asp-append-version="true" />
+}
 
-<section aria-labelledby="jg-featured-heading">
+@if (Model.SpotlightGame is not null)
+{
+    var hasSpotlightCover = !string.IsNullOrWhiteSpace(Model.SpotlightGame.ImageUrl);
+
+    <section class="jg-spotlight mb-5" aria-labelledby="jg-spotlight-title">
+        <div class="jg-spotlight-media">
+            <div class="jg-game-cover-wrapper jg-game-cover-wide @(hasSpotlightCover ? string.Empty : "is-broken")">
+                @if (hasSpotlightCover)
+                {
+                    <img class="jg-game-cover"
+                         src="@Model.SpotlightGame.ImageUrl"
+                         alt="Arte principal de @Model.SpotlightGame.Title" />
+                }
+                <div class="jg-game-cover-fallback">
+                    <i class="fa-solid fa-gamepad fa-2x" aria-hidden="true"></i>
+                    <span class="jg-meta-text">Sin Portada</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="jg-spotlight-content">
+            <span class="jg-spotlight-eyebrow">Destacado en catálogo</span>
+            <h1 id="jg-spotlight-title" class="jg-title-hero mb-0">@Model.SpotlightGame.Title</h1>
+
+            <div class="jg-game-card-meta">
+                <span class="jg-badge jg-badge-category">@Model.SpotlightGame.CategoryName</span>
+                <span class="jg-badge jg-badge-neutral">@Model.SpotlightGame.CompanyName</span>
+                <span class="jg-meta-text">@Model.SpotlightGame.ReleaseDate.ToString("dd/MM/yyyy")</span>
+            </div>
+
+            <p class="jg-subtitle">@Model.SpotlightGame.Description</p>
+
+            <div class="jg-spotlight-actions">
+                <a class="jg-btn jg-btn-primary"
+                   asp-controller="Games"
+                   asp-action="Details"
+                   asp-route-id="@Model.SpotlightGame.Id">
+                    Ver ficha
+                </a>
+                <a class="jg-btn jg-btn-ghost"
+                   asp-controller="Catalog"
+                   asp-action="Index">
+                    Ver catálogo completo
+                </a>
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.Categories.Count > 0)
+{
+    <section class="mb-5" aria-labelledby="jg-categories-heading">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 id="jg-categories-heading" class="jg-title-section mb-0">Categorías</h2>
+        </div>
+
+        <div class="jg-category-strip">
+            @foreach (var category in Model.Categories)
+            {
+                <a class="jg-category-chip"
+                   asp-controller="Catalog"
+                   asp-action="Index"
+                   asp-route-categoryId="@category.Value">
+                    <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                    <span>@category.Text</span>
+                </a>
+            }
+        </div>
+    </section>
+}
+
+<section aria-labelledby="jg-recent-heading">
     <div class="d-flex align-items-center justify-content-between mb-3">
         <div>
-            <h2 id="jg-featured-heading" class="jg-title-section">Lanzamientos destacados</h2>
-            <p class="jg-subtitle">Explora algunos de los títulos más populares del catálogo.</p>
+            <h2 id="jg-recent-heading" class="jg-title-section">Lanzamientos recientes</h2>
+            <p class="jg-subtitle">Últimos títulos incorporados a la biblioteca de JoyGames.</p>
         </div>
     </div>
 
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-        @foreach (var game in featuredGames)
+        @foreach (var game in Model.RecentGames)
         {
             <div class="col">
                 <partial name="_GameCard" model="game" />

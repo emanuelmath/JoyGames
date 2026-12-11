@@ -1,0 +1,22 @@
+﻿@model GameFormViewModel
+@{
+    ViewData["Title"] = "Editar videojuego";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/game-form.css" asp-append-version="true" />
+}
+
+<section class="mb-4">
+    <h1 class="jg-title-hero">Editar videojuego</h1>
+    <p class="jg-subtitle">Actualiza los datos, cifras de ventas o recursos multimedia de @Model.Title.</p>
+</section>
+
+<form asp-controller="Games" asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+    <partial name="_GameForm" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/pages/game-form.js" asp-append-version="true"></script>
+}

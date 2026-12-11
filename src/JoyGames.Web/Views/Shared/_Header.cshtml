@@ -23,10 +23,43 @@
                     <li class="nav-item">
                         <a class="jg-nav-link" asp-controller="Home" asp-action="Index">Inicio</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="jg-nav-link" asp-controller="Catalog" asp-action="Index">Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="jg-nav-link" asp-controller="Contacts" asp-action="Send">Contacto</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="jg-nav-link dropdown-toggle"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            Gestión
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li>
+                                <a class="dropdown-item" asp-controller="Games" asp-action="Index">Videojuegos</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Companies" asp-action="Index">Compañías</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Categories" asp-action="Index">Categorías</a>
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Contacts" asp-action="Index">Mensajes</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Users" asp-action="Index">Usuarios</a>
+                            </li>
+                        </ul>
+                    </li>
                 </ul>
 
                 <div class="jg-header-actions">
-                    <a class="jg-btn jg-btn-ghost" asp-controller="Home" asp-action="Index">
+                    <a class="jg-btn jg-btn-ghost" asp-controller="Catalog" asp-action="Index">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                         <span>Buscar</span>
                     </a>

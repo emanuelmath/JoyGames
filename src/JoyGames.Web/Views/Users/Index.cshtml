@@ -1,0 +1,116 @@
+﻿@using JoyGames.Core.Enums
+@model IReadOnlyList<UserItemViewModel>
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/admin.css" asp-append-version="true" />
+}
+
+<section class="jg-admin-header">
+    <div>
+        <h1 class="jg-title-hero mb-1">Usuarios y roles</h1>
+        <p class="jg-subtitle mb-0">Administración de cuentas, permisos por rol y estado de las cuentas.</p>
+    </div>
+</section>
+
+<section class="jg-surface-panel">
+    <div class="table-responsive">
+        <table id="jgUsersTable" class="table align-middle w-100" data-jg-datatable>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Usuario</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th data-orderable="false" data-searchable="false">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    var stateCss = user.UserState switch
+                    {
+                        UserState.Active => "jg-badge-success",
+                        UserState.Inactive => "jg-badge-warning",
+                        _ => "jg-badge-danger"
+                    };
+
+                    var stateText = user.UserState switch
+                    {
+                        UserState.Active => "Activo",
+                        UserState.Inactive => "Inactivo",
+                        _ => "Eliminado"
+                    };
+
+                    <tr>
+                        <td class="fw-semibold">@user.Name</td>
+                        <td>@user.UserName</td>
+                        <td>@user.Email</td>
+                        <td><span class="jg-badge jg-badge-neutral">@user.UserRole</span></td>
+                        <td><span class="jg-badge @stateCss">@stateText</span></td>
+                        <td>
+                            <button class="jg-btn jg-btn-ghost jg-btn-icon"
+                                    type="button"
+                                    title="Configurar rol y estado"
+                                    data-jg-edit-user
+                                    data-user-id="@user.Id"
+                                    data-user-name="@user.Name"
+                                    data-user-role="@((int)user.UserRole)"
+                                    data-user-state="@((int)user.UserState)">
+                                <i class="fa-solid fa-user-gear" aria-hidden="true"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="modal fade" id="jgUserAccessModal" tabindex="-1" aria-labelledby="jgUserModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content jg-modal-content">
+            <form asp-controller="Users" asp-action="UpdateAccess" method="post">
+                <div class="modal-header jg-modal-header">
+                    <h2 class="modal-title jg-title-card" id="jgUserModalTitle">Permisos de usuario</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="UserId" name="Id" />
+                    <p class="fw-semibold mb-3" id="jgUserModalName"></p>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="UserRole">Rol asignado</label>
+                        <select class="form-select jg-input" id="UserRole" name="UserRole">
+                            <option value="0">Administrador (Admin)</option>
+                            <option value="1">Operador (Operator)</option>
+                            <option value="2">Supervisor (Supervisor)</option>
+                            <option value="3">Técnico (Technician)</option>
+                            <option value="4">Usuario (User)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-0">
+                        <label class="form-label" for="UserState">Estado de cuenta</label>
+                        <select class="form-select jg-input" id="UserState" name="UserState">
+                            <option value="0">Activo</option>
+                            <option value="1">Inactivo</option>
+                            <option value="2">Eliminado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer jg-modal-footer">
+                    <button type="button" class="jg-btn jg-btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="jg-btn jg-btn-primary">Guardar cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/users-admin.js" asp-append-version="true"></script>
+}

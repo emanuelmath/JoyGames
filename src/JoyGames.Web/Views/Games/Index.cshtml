@@ -1,0 +1,92 @@
+﻿@model IReadOnlyList<GameAdminItemViewModel>
+@{
+    ViewData["Title"] = "Gestión de videojuegos";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/admin.css" asp-append-version="true" />
+}
+
+<section class="jg-admin-header">
+    <div>
+        <h1 class="jg-title-hero mb-1">Videojuegos</h1>
+        <p class="jg-subtitle mb-0">Administración de títulos, portadas, lanzamientos y ventas.</p>
+    </div>
+    <a class="jg-btn jg-btn-primary" asp-controller="Games" asp-action="Create">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span>Nuevo videojuego</span>
+    </a>
+</section>
+
+<section class="jg-surface-panel">
+    <div class="table-responsive">
+        <table id="jgGamesAdminTable" class="table align-middle w-100" data-jg-datatable>
+            <thead>
+                <tr>
+                    <th data-orderable="false" data-searchable="false">Portada</th>
+                    <th>Título</th>
+                    <th>Categoría</th>
+                    <th>Compañía</th>
+                    <th>Lanzamiento</th>
+                    <th>Copias vendidas</th>
+                    <th data-orderable="false" data-searchable="false">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var game in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(game.ImageUrl))
+                            {
+                                <img class="jg-table-thumb" src="@game.ImageUrl" alt="Portada de @game.Title" />
+                            }
+                            else
+                            {
+                                <span class="jg-table-thumb-empty" aria-hidden="true">
+                                    <i class="fa-solid fa-image"></i>
+                                </span>
+                            }
+                        </td>
+                        <td class="fw-semibold">@game.Title</td>
+                        <td><span class="jg-badge jg-badge-category">@game.CategoryName</span></td>
+                        <td>@game.CompanyName</td>
+                        <td>@game.ReleaseDate.ToString("dd/MM/yyyy")</td>
+                        <td>@game.SoldCopies.ToString("N0")</td>
+                        <td>
+                            <div class="jg-table-actions">
+                                <a class="jg-btn jg-btn-ghost jg-btn-icon"
+                                   asp-controller="Games"
+                                   asp-action="Details"
+                                   asp-route-id="@game.Id"
+                                   title="Ver ficha">
+                                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                </a>
+                                <a class="jg-btn jg-btn-ghost jg-btn-icon"
+                                   asp-controller="Games"
+                                   asp-action="Edit"
+                                   asp-route-id="@game.Id"
+                                   title="Editar">
+                                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                                </a>
+                                <button class="jg-btn jg-btn-ghost jg-btn-icon text-danger"
+                                        type="button"
+                                        title="Eliminar"
+                                        data-jg-delete-game
+                                        data-game-id="@game.Id"
+                                        data-game-title="@game.Title"
+                                        data-delete-url="@Url.Action("Delete", "Games")">
+                                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/pages/games-admin.js" asp-append-version="true"></script>
+}

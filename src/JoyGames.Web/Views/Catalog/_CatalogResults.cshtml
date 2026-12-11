@@ -1,0 +1,33 @@
+﻿@model CatalogViewModel
+
+<div class="jg-catalog-summary">
+    <span class="jg-meta-text">
+        Mostrando @Model.TotalCount @(Model.TotalCount == 1 ? "videojuego" : "videojuegos")
+    </span>
+</div>
+
+@if (Model.Games.Count == 0)
+{
+    var emptyModel = new EmptyStateViewModel
+    {
+        IconCss = "fa-solid fa-magnifying-glass",
+        Title = "Sin coincidencias en el catálogo",
+        Description = "No encontramos videojuegos con los filtros seleccionados. Prueba ajustando tu búsqueda.",
+        ButtonText = "Ver todos los juegos",
+        ControllerName = "Catalog",
+        ActionName = "Index"
+    };
+
+    <partial name="_EmptyState" model="emptyModel" />
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        @foreach (var game in Model.Games)
+        {
+            <div class="col">
+                <partial name="_GameCard" model="game" />
+            </div>
+        }
+    </div>
+}
