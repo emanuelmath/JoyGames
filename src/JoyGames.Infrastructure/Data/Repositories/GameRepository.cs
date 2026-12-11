@@ -6,12 +6,12 @@ namespace JoyGames.Infrastructure.Data.Repositories
 {
     public class GameRepository : IGameRepository
     {
-        Task<OperationResult> IGameRepository.AddAsync(Game game)
+        public Task<OperationResult> AddAsync(Game game)
         {
             throw new NotImplementedException();
         }
 
-        Task<OperationResult> IGameRepository.UpdateAsync(Game game)
+        public Task<OperationResult> UpdateAsync(Game game)
         {
             throw new NotImplementedException();
         }
