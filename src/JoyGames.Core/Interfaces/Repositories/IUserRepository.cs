@@ -7,5 +7,7 @@ namespace JoyGames.Core.Interfaces.Repositories
     {
         Task<OperationResult> AddAsync(User user);
         Task<OperationResult> UpdateAsync(User user);
+        Task<User?> GetByIdAsync(Guid Id);
+        Task<User?> GetByEmailOrUserName(string emailOrUserName);
     }
 }
