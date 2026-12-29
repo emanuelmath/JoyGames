@@ -13,6 +13,7 @@ namespace JoyGames.Core.Entities
             if (string.IsNullOrWhiteSpace(name)) throw new DomainException("El nombre del estado no debe ir vacío.");
             Name = name;
         }
+        private State() { }
         public UserState TranslateUserState()
         {
             return Enum.IsDefined(typeof(UserState), Id)

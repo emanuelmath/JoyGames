@@ -16,6 +16,7 @@ namespace JoyGames.Core.Entities
             Country = country;
         }
 
+        private Company() { }
         public void UpdateCompany(string name, string country)
         {
             if (string.IsNullOrWhiteSpace(name)) throw new DomainException("El nombre de la empresa no debe ser vacío.");

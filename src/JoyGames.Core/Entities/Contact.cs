@@ -11,7 +11,6 @@ namespace JoyGames.Core.Entities
         public ContactState State { get; private set; }
         public DateTime SentAt { get; private set; }
 
-
         public Contact(string message, string email, ContactState state, DateTime sentAt)
         {
             if (string.IsNullOrWhiteSpace(message)) throw new DomainException("El mensaje del contacto no debe ir vacío.");
@@ -25,5 +24,12 @@ namespace JoyGames.Core.Entities
             SentAt = sentAt;
         }
 
+        private Contact() { }
+
+        public void MarkAsAnswered()
+        {
+            if(State != ContactState.Answered)
+                State = ContactState.Answered;
+        }
     }
 }

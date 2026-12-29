@@ -37,7 +37,7 @@ namespace JoyGames.Core.Entities
             ImageUrl = imageUrl;
             TrailerUrl = trailerUrl;
         }
-
+        private Game() { }
         private static bool ValidateUrlType(string url)
         {
             return url.StartsWith("https://www.youtube.com/embed/");
