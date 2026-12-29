@@ -1,0 +1,72 @@
+﻿.jg-confirm-dialog {
+    max-width: 26rem;
+}
+
+.jg-confirm-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.85rem;
+    height: 2.85rem;
+    border-radius: var(--jg-radius-pill);
+    font-size: 1.15rem;
+    border: 1px solid transparent;
+}
+
+    .jg-confirm-icon.is-danger {
+        background-color: var(--jg-red-soft);
+        border-color: rgba(255, 49, 49, 0.35);
+        color: var(--jg-red);
+    }
+
+    .jg-confirm-icon.is-warning {
+        background-color: rgba(245, 158, 11, 0.14);
+        border-color: rgba(245, 158, 11, 0.35);
+        color: var(--jg-warning);
+    }
+
+    .jg-confirm-icon.is-info {
+        background-color: var(--jg-cyan-soft);
+        border-color: rgba(92, 182, 253, 0.35);
+        color: var(--jg-cyan);
+    }
+
+.jg-confirm-message {
+    color: var(--jg-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.jg-btn-danger {
+    background-color: var(--jg-red);
+    border: 1px solid var(--jg-red);
+    color: var(--jg-text);
+    transition: background-color var(--jg-transition-fast), border-color var(--jg-transition-fast), transform var(--jg-transition-fast);
+}
+
+    .jg-btn-danger:hover,
+    .jg-btn-danger:focus-visible {
+        background-color: var(--jg-red-hover);
+        border-color: var(--jg-red-hover);
+        color: var(--jg-text);
+    }
+
+    .jg-btn-danger:active {
+        transform: scale(0.98);
+    }
+
+.jg-btn-warning {
+    background-color: var(--jg-warning);
+    border: 1px solid var(--jg-warning);
+    color: var(--jg-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jg-btn-danger {
+        transition: none;
+    }
+
+        .jg-btn-danger:active {
+            transform: none;
+        }
+}

@@ -1,4 +1,11 @@
-﻿<header class="jg-header">
+﻿@{
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var canManageCatalog = User.IsInRole("Admin") || User.IsInRole("Operator") || User.IsInRole("Supervisor");
+    var canManageContacts = canManageCatalog || User.IsInRole("Technician");
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<header class="jg-header">
     <nav class="navbar navbar-expand-lg navbar-dark py-2" aria-label="Navegación principal">
         <div class="container">
             <a class="jg-brand" asp-controller="Home" asp-action="Index" aria-label="JoyGames Inicio">
@@ -29,40 +36,76 @@
                     <li class="nav-item">
                         <a class="jg-nav-link" asp-controller="Contacts" asp-action="Send">Contacto</a>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="jg-nav-link dropdown-toggle"
-                           href="#"
-                           role="button"
-                           data-bs-toggle="dropdown"
-                           aria-expanded="false">
-                            Gestión
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li>
-                                <a class="dropdown-item" asp-controller="Games" asp-action="Index">Videojuegos</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" asp-controller="Companies" asp-action="Index">Compañías</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" asp-controller="Categories" asp-action="Index">Categorías</a>
-                            </li>
-                            <li><hr class="dropdown-divider" /></li>
-                            <li>
-                                <a class="dropdown-item" asp-controller="Contacts" asp-action="Index">Mensajes</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" asp-controller="Users" asp-action="Index">Usuarios</a>
-                            </li>
-                        </ul>
-                    </li>
+
+                    @if (canManageContacts)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="jg-nav-link dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+                                Gestión
+                            </a>
+                            <ul class="dropdown-menu jg-dropdown-menu">
+                                @if (canManageCatalog)
+                                {
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Games" asp-action="Index">
+                                            <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                                            <span>Videojuegos</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Companies" asp-action="Index">
+                                            <i class="fa-solid fa-building" aria-hidden="true"></i>
+                                            <span>Compañías</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Categories" asp-action="Index">
+                                            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                                            <span>Categorías</span>
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                }
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Contacts" asp-action="Index">
+                                        <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+                                        <span>Mensajes</span>
+                                    </a>
+                                </li>
+                                @if (isAdmin)
+                                {
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Users" asp-action="Index">
+                                            <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
+                                            <span>Usuarios</span>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
                 </ul>
 
                 <div class="jg-header-actions">
-                    <a class="jg-btn jg-btn-ghost" asp-controller="Catalog" asp-action="Index">
-                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                        <span>Buscar</span>
-                    </a>
+                    @if (isAuthenticated)
+                    {
+                        <span class="jg-meta-text d-none d-xl-inline">@User.Identity?.Name</span>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            <button class="jg-btn jg-btn-ghost" type="submit">
+                                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                                <span>Salir</span>
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="jg-btn jg-btn-ghost" asp-controller="Account" asp-action="Login">Iniciar sesión</a>
+                        <a class="jg-btn jg-btn-primary" asp-controller="Account" asp-action="Register">Registrarse</a>
+                    }
                 </div>
             </div>
         </div>

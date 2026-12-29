@@ -1,4 +1,4 @@
-﻿using JoyGames.Core.Enums;
+using JoyGames.Core.Enums;
 using JoyGames.Web.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -311,74 +311,195 @@ namespace JoyGames.Web.Services
             return game is not null && Games.Remove(game);
         }
 
-        public static IReadOnlyList<CategoryItemViewModel> GetAllCategories() => Categories.ToList();
-
-        public static void SaveCategory(CategoryFormViewModel form)
+        public static bool ExistsGameTitleForCompany(string title, int companyId, Guid? excludeGameId = null)
         {
+            var normalized = title.Trim();
+            return Games.Any(game =>
+                game.CompanyId == companyId &&
+                game.Title.Equals(normalized, StringComparison.OrdinalIgnoreCase) &&
+                (!excludeGameId.HasValue || game.Id != excludeGameId.Value));
+        }
+
+        public static IReadOnlyList<CategoryItemViewModel> GetAllCategories()
+        {
+            return Categories
+                .Select(category => new CategoryItemViewModel
+                {
+                    Id = category.Id,
+                    Name = category.Name,
+                    GameCount = Games.Count(game => game.CategoryId == category.Id)
+                })
+                .ToList();
+        }
+
+        public static (bool Success, int StatusCode, string Message, CategoryItemViewModel? Item) SaveCategory(CategoryFormViewModel form)
+        {
+            var normalizedName = form.Name.Trim();
+
+            if (Categories.Any(c =>
+                c.Id != form.Id &&
+                c.Name.Equals(normalizedName, StringComparison.OrdinalIgnoreCase)))
+            {
+                return (false, 409, "Ya existe una categoría con ese nombre.", null);
+            }
+
             if (form.Id > 0)
             {
                 var index = Categories.FindIndex(c => c.Id == form.Id);
-                if (index >= 0)
+                if (index < 0)
                 {
-                    Categories[index] = new CategoryItemViewModel
-                    {
-                        Id = form.Id,
-                        Name = form.Name.Trim(),
-                        GameCount = Categories[index].GameCount
-                    };
+                    return (false, 404, "La categoría no existe.", null);
                 }
-                return;
+
+                var updatedItem = new CategoryItemViewModel
+                {
+                    Id = form.Id,
+                    Name = normalizedName,
+                    GameCount = Games.Count(game => game.CategoryId == form.Id)
+                };
+
+                Categories[index] = updatedItem;
+
+                for (var i = 0; i < Games.Count; i++)
+                {
+                    if (Games[i].CategoryId == form.Id)
+                    {
+                        Games[i] = CloneGameWithNames(Games[i], normalizedName, Games[i].CompanyName);
+                    }
+                }
+
+                return (true, 200, "Categoría actualizada correctamente.", updatedItem);
             }
 
             var nextId = Categories.Count == 0 ? 1 : Categories.Max(c => c.Id) + 1;
-            Categories.Add(new CategoryItemViewModel
+            var createdItem = new CategoryItemViewModel
             {
                 Id = nextId,
-                Name = form.Name.Trim(),
+                Name = normalizedName,
                 GameCount = 0
-            });
+            };
+
+            Categories.Add(createdItem);
+            return (true, 200, "Categoría registrada correctamente.", createdItem);
         }
 
-        public static bool DeleteCategory(int id)
+        public static (bool Success, int StatusCode, string Message) DeleteCategory(int id)
         {
             var category = Categories.FirstOrDefault(c => c.Id == id);
-            return category is not null && Categories.Remove(category);
+            if (category is null)
+            {
+                return (false, 404, "La categoría no existe.");
+            }
+
+            if (Games.Any(game => game.CategoryId == id))
+            {
+                return (false, 409, "No puedes eliminar una categoría que tiene videojuegos asociados.");
+            }
+
+            Categories.Remove(category);
+            return (true, 200, "Categoría eliminada correctamente.");
         }
 
-        public static IReadOnlyList<CompanyItemViewModel> GetAllCompanies() => Companies.ToList();
-
-        public static void SaveCompany(CompanyFormViewModel form)
+        public static IReadOnlyList<CompanyItemViewModel> GetAllCompanies()
         {
+            return Companies
+                .Select(company => new CompanyItemViewModel
+                {
+                    Id = company.Id,
+                    Name = company.Name,
+                    Country = company.Country,
+                    GameCount = Games.Count(game => game.CompanyId == company.Id)
+                })
+                .ToList();
+        }
+
+        public static (bool Success, int StatusCode, string Message, CompanyItemViewModel? Item) SaveCompany(CompanyFormViewModel form)
+        {
+            var normalizedName = form.Name.Trim();
+            var normalizedCountry = form.Country.Trim();
+
+            if (Companies.Any(c =>
+                c.Id != form.Id &&
+                c.Name.Equals(normalizedName, StringComparison.OrdinalIgnoreCase)))
+            {
+                return (false, 409, "Ya existe una compañía con ese nombre.", null);
+            }
+
             if (form.Id > 0)
             {
                 var index = Companies.FindIndex(c => c.Id == form.Id);
-                if (index >= 0)
+                if (index < 0)
                 {
-                    Companies[index] = new CompanyItemViewModel
-                    {
-                        Id = form.Id,
-                        Name = form.Name.Trim(),
-                        Country = form.Country.Trim(),
-                        GameCount = Companies[index].GameCount
-                    };
+                    return (false, 404, "La compañía no existe.", null);
                 }
-                return;
+
+                var updatedItem = new CompanyItemViewModel
+                {
+                    Id = form.Id,
+                    Name = normalizedName,
+                    Country = normalizedCountry,
+                    GameCount = Games.Count(game => game.CompanyId == form.Id)
+                };
+
+                Companies[index] = updatedItem;
+
+                for (var i = 0; i < Games.Count; i++)
+                {
+                    if (Games[i].CompanyId == form.Id)
+                    {
+                        Games[i] = CloneGameWithNames(Games[i], Games[i].CategoryName, normalizedName);
+                    }
+                }
+
+                return (true, 200, "Compañía actualizada correctamente.", updatedItem);
             }
 
             var nextId = Companies.Count == 0 ? 1 : Companies.Max(c => c.Id) + 1;
-            Companies.Add(new CompanyItemViewModel
+            var createdItem = new CompanyItemViewModel
             {
                 Id = nextId,
-                Name = form.Name.Trim(),
-                Country = form.Country.Trim(),
+                Name = normalizedName,
+                Country = normalizedCountry,
                 GameCount = 0
-            });
+            };
+
+            Companies.Add(createdItem);
+            return (true, 200, "Compañía registrada correctamente.", createdItem);
         }
 
-        public static bool DeleteCompany(int id)
+        public static (bool Success, int StatusCode, string Message) DeleteCompany(int id)
         {
             var company = Companies.FirstOrDefault(c => c.Id == id);
-            return company is not null && Companies.Remove(company);
+            if (company is null)
+            {
+                return (false, 404, "La compañía no existe.");
+            }
+
+            if (Games.Any(game => game.CompanyId == id))
+            {
+                return (false, 409, "No puedes eliminar una compañía que tiene videojuegos asociados.");
+            }
+
+            Companies.Remove(company);
+            return (true, 200, "Compañía eliminada correctamente.");
+        }
+
+        private static GameDetailsViewModel CloneGameWithNames(GameDetailsViewModel source, string categoryName, string companyName)
+        {
+            return new GameDetailsViewModel
+            {
+                Id = source.Id,
+                Title = source.Title,
+                Description = source.Description,
+                CategoryId = source.CategoryId,
+                CategoryName = categoryName,
+                CompanyId = source.CompanyId,
+                CompanyName = companyName,
+                ReleaseDate = source.ReleaseDate,
+                SoldCopies = source.SoldCopies,
+                ImageUrl = source.ImageUrl,
+                TrailerUrl = source.TrailerUrl
+            };
         }
 
         public static IReadOnlyList<ContactItemViewModel> GetAllContacts()
@@ -454,6 +575,68 @@ namespace JoyGames.Web.Services
                 ReleaseDate = game.ReleaseDate,
                 SoldCopies = game.SoldCopies
             };
+        }
+
+        private static readonly Dictionary<Guid, string> UserPasswords = new()
+        {
+            [Guid.Parse("019394a3-3000-7000-8000-000000000001")] = "Admin123!",
+            [Guid.Parse("019394a3-3000-7000-8000-000000000002")] = "Operator123!"
+        };
+
+        public static (UserItemViewModel? User, string? ErrorMessage) AuthenticateUser(string identifier, string password)
+        {
+            var normalized = identifier.Trim();
+            var user = Users.FirstOrDefault(u =>
+                u.Email.Equals(normalized, StringComparison.OrdinalIgnoreCase) ||
+                u.UserName.Equals(normalized, StringComparison.OrdinalIgnoreCase));
+
+            if (user is null)
+            {
+                return (null, "Credenciales incorrectas.");
+            }
+
+            if (user.UserState != UserState.Active)
+            {
+                return (null, "Tu cuenta no se encuentra activa. Contacta a un administrador.");
+            }
+
+            if (!UserPasswords.TryGetValue(user.Id, out var storedPassword) || storedPassword != password)
+            {
+                return (null, "Credenciales incorrectas.");
+            }
+
+            return (user, null);
+        }
+
+        public static (UserItemViewModel? User, string? ErrorField, string? ErrorMessage) RegisterUser(RegisterViewModel model)
+        {
+            var normalizedEmail = model.Email.Trim();
+            var normalizedUserName = model.UserName.Trim();
+
+            if (Users.Any(u => u.Email.Equals(normalizedEmail, StringComparison.OrdinalIgnoreCase)))
+            {
+                return (null, nameof(RegisterViewModel.Email), "Ya existe una cuenta registrada con ese correo electrónico.");
+            }
+
+            if (Users.Any(u => u.UserName.Equals(normalizedUserName, StringComparison.OrdinalIgnoreCase)))
+            {
+                return (null, nameof(RegisterViewModel.UserName), "Ese nombre de usuario ya está en uso.");
+            }
+
+            var created = new UserItemViewModel
+            {
+                Id = Guid.CreateVersion7(),
+                Name = model.Name.Trim(),
+                Email = normalizedEmail,
+                UserName = normalizedUserName,
+                UserRole = UserRole.User,
+                UserState = UserState.Active
+            };
+
+            Users.Add(created);
+            UserPasswords[created.Id] = model.Password;
+
+            return (created, null, null);
         }
     }
 }

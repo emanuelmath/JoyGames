@@ -48,6 +48,7 @@
                                 <button class="jg-btn jg-btn-ghost jg-btn-icon"
                                         type="button"
                                         title="Leer mensaje"
+                                        aria-label="Leer mensaje de @contact.Email"
                                         data-jg-read-contact
                                         data-contact-email="@contact.Email"
                                         data-contact-date="@contact.SentAt.ToString("dd/MM/yyyy HH:mm")"
@@ -56,9 +57,10 @@
                                 </button>
                                 @if (!isAnswered)
                                 {
-                                    <button class="jg-btn jg-btn-ghost jg-btn-icon text-success"
+                                    <button class="jg-btn jg-btn-ghost jg-btn-icon jg-btn-icon-success"
                                             type="button"
                                             title="Marcar como respondido"
+                                            aria-label="Marcar como respondido el mensaje de @contact.Email"
                                             data-jg-answer-contact
                                             data-contact-id="@contact.Id"
                                             data-answer-url="@Url.Action("MarkAnswered", "Contacts")">
@@ -74,11 +76,11 @@
     </div>
 </section>
 
-<div class="modal fade" id="jgContactDetailModal" tabindex="-1" aria-labelledby="jgContactModalTitle" aria-hidden="true">
+<div class="modal fade jg-modal" id="jgContactDetailModal" tabindex="-1" aria-labelledby="jgContactModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content jg-modal-content">
-            <div class="modal-header jg-modal-header">
-                <h2 class="modal-title jg-title-card" id="jgContactModalTitle">Detalle del mensaje</h2>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="jgContactModalTitle">Detalle del mensaje</h2>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body">
@@ -86,7 +88,7 @@
                 <p class="jg-meta-text mb-3" id="jgContactModalDate"></p>
                 <p class="mb-0" id="jgContactModalMessage"></p>
             </div>
-            <div class="modal-footer jg-modal-footer">
+            <div class="modal-footer">
                 <button type="button" class="jg-btn jg-btn-ghost" data-bs-dismiss="modal">Cerrar</button>
             </div>
         </div>

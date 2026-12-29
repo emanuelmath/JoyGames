@@ -1,0 +1,45 @@
+.jg-auth-wrapper {
+    min-height: calc(100vh - 14rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 0;
+}
+
+.jg-auth-card {
+    width: 100%;
+    max-width: 28rem;
+    background-color: var(--jg-surface);
+    border: 1px solid var(--jg-border);
+    border-top-color: var(--jg-border-highlight);
+    border-radius: var(--jg-radius-lg);
+    padding: 2rem;
+}
+
+.jg-auth-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+    .jg-auth-header p {
+        text-wrap: balance;
+    }
+
+.jg-auth-footer {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--jg-border);
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--jg-text-secondary);
+}
+
+    .jg-auth-footer a {
+        color: var(--jg-cyan);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+.jg-auth-footer a:hover {
+    text-decoration: underline;
+}

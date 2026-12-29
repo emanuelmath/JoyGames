@@ -1,0 +1,65 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/authentication.css" asp-append-version="true" />
+}
+
+<section class="jg-auth-wrapper">
+    <div class="jg-auth-card">
+        <header class="jg-auth-header">
+            <h1 class="jg-title-section mb-1">Crear cuenta</h1>
+            <p class="jg-subtitle mb-0">Regístrate para gestionar tus preferencias en JoyGames.</p>
+        </header>
+
+        <form asp-controller="Account" asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="jg-alert jg-alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="Name">Nombre completo</label>
+                <input class="form-control jg-input" asp-for="Name" autocomplete="name" maxlength="100" />
+                <span class="jg-field-error" asp-validation-for="Name"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="UserName">Nombre de usuario</label>
+                <input class="form-control jg-input" asp-for="UserName" autocomplete="username" maxlength="50" />
+                <span class="jg-field-error" asp-validation-for="UserName"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="Email">Correo electrónico</label>
+                <input class="form-control jg-input" asp-for="Email" type="email" autocomplete="email" maxlength="150" />
+                <span class="jg-field-error" asp-validation-for="Email"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="Password">Contraseña</label>
+                <input class="form-control jg-input" asp-for="Password" autocomplete="new-password" />
+                <span class="jg-field-error" asp-validation-for="Password"></span>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label" asp-for="ConfirmPassword">Confirmar contraseña</label>
+                <input class="form-control jg-input" asp-for="ConfirmPassword" autocomplete="new-password" />
+                <span class="jg-field-error" asp-validation-for="ConfirmPassword"></span>
+            </div>
+
+            <button class="jg-btn jg-btn-primary w-100" type="submit">
+                <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                <span>Registrarme</span>
+            </button>
+        </form>
+
+        <div class="jg-auth-footer">
+            <span>¿Ya tienes una cuenta?</span>
+            <a asp-controller="Account" asp-action="Login">Inicia sesión</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

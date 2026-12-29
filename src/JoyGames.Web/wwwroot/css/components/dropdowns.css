@@ -1,0 +1,84 @@
+﻿.dropdown-menu.jg-dropdown-menu {
+    background-color: var(--jg-surface-raised);
+    border: 1px solid var(--jg-border);
+    border-top-color: var(--jg-border-highlight);
+    border-radius: var(--jg-radius-md);
+    padding: 0.4rem;
+    min-width: 13.5rem;
+    box-shadow: var(--jg-shadow-card);
+}
+
+    .dropdown-menu.jg-dropdown-menu.show {
+        animation: jg-dropdown-in 0.14s ease-out;
+    }
+
+.jg-dropdown-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--jg-radius-sm);
+    color: var(--jg-text);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: background-color var(--jg-transition-fast), color var(--jg-transition-fast), transform var(--jg-transition-fast);
+}
+
+    .jg-dropdown-menu .dropdown-item i {
+        width: 1.1rem;
+        text-align: center;
+        color: var(--jg-text-muted);
+        transition: color var(--jg-transition-fast);
+    }
+
+    .jg-dropdown-menu .dropdown-item:hover,
+    .jg-dropdown-menu .dropdown-item:focus-visible {
+        background-color: var(--jg-cyan-soft);
+        color: var(--jg-cyan);
+        transform: translateX(2px);
+    }
+
+        .jg-dropdown-menu .dropdown-item:hover i,
+        .jg-dropdown-menu .dropdown-item:focus-visible i {
+            color: var(--jg-cyan);
+        }
+
+    .jg-dropdown-menu .dropdown-item.active,
+    .jg-dropdown-menu .dropdown-item:active {
+        background-color: rgba(59, 130, 246, 0.2);
+        color: var(--jg-text);
+    }
+
+.jg-dropdown-menu .dropdown-divider {
+    border-top-color: var(--jg-border);
+    margin: 0.35rem 0.25rem;
+    opacity: 1;
+}
+
+@keyframes jg-dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dropdown-menu.jg-dropdown-menu.show {
+        animation: none;
+    }
+
+    .jg-dropdown-menu .dropdown-item,
+    .jg-dropdown-menu .dropdown-item i {
+        transition: none;
+    }
+
+        .jg-dropdown-menu .dropdown-item:hover,
+        .jg-dropdown-menu .dropdown-item:focus-visible {
+            transform: none;
+        }
+}

@@ -55,6 +55,7 @@
                             <button class="jg-btn jg-btn-ghost jg-btn-icon"
                                     type="button"
                                     title="Configurar rol y estado"
+                                    aria-label="Configurar rol y estado de @user.Name"
                                     data-jg-edit-user
                                     data-user-id="@user.Id"
                                     data-user-name="@user.Name"
@@ -70,12 +71,12 @@
     </div>
 </section>
 
-<div class="modal fade" id="jgUserAccessModal" tabindex="-1" aria-labelledby="jgUserModalTitle" aria-hidden="true">
+<div class="modal fade jg-modal" id="jgUserAccessModal" tabindex="-1" aria-labelledby="jgUserModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content jg-modal-content">
+        <div class="modal-content">
             <form asp-controller="Users" asp-action="UpdateAccess" method="post">
-                <div class="modal-header jg-modal-header">
-                    <h2 class="modal-title jg-title-card" id="jgUserModalTitle">Permisos de usuario</h2>
+                <div class="modal-header">
+                    <h2 class="modal-title" id="jgUserModalTitle">Permisos de usuario</h2>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
@@ -102,7 +103,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="modal-footer jg-modal-footer">
+                <div class="modal-footer">
                     <button type="button" class="jg-btn jg-btn-ghost" data-bs-dismiss="modal">Cancelar</button>
                     <button type="submit" class="jg-btn jg-btn-primary">Guardar cambios</button>
                 </div>

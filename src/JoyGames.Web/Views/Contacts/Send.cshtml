@@ -1,4 +1,4 @@
-﻿@model ContactFormViewModel
+@model ContactFormViewModel
 @{
     ViewData["Title"] = "Contacto";
 }
@@ -12,12 +12,12 @@
 
         <div class="jg-surface-panel">
             <form asp-controller="Contacts" asp-action="Send" method="post">
-                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                <div asp-validation-summary="ModelOnly" class="jg-alert jg-alert-danger" role="alert"></div>
 
                 <div class="mb-3">
                     <label class="form-label" asp-for="Email">Correo electrónico</label>
                     <input class="form-control jg-input" asp-for="Email" type="email" placeholder="tu.correo@ejemplo.com" />
-                    <span class="text-danger small" asp-validation-for="Email"></span>
+                    <span class="jg-field-error" asp-validation-for="Email"></span>
                 </div>
 
                 <div class="mb-4">
@@ -26,7 +26,7 @@
                               asp-for="Message"
                               rows="5"
                               placeholder="Escribe tu consulta o el título que te gustaría ver en JoyGames..."></textarea>
-                    <span class="text-danger small" asp-validation-for="Message"></span>
+                    <span class="jg-field-error" asp-validation-for="Message"></span>
                 </div>
 
                 <button class="jg-btn jg-btn-primary" type="submit">

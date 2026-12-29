@@ -1,0 +1,34 @@
+﻿.jg-status-wrapper {
+    min-height: calc(100vh - 15rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.jg-status-card {
+    width: 100%;
+    max-width: 34rem;
+    background-color: var(--jg-surface);
+    border: 1px solid var(--jg-border);
+    border-radius: var(--jg-radius-lg);
+    padding: 2.5rem 2rem;
+    text-align: center;
+}
+
+.jg-status-code {
+    display: inline-block;
+    font-size: clamp(2.5rem, 6vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--jg-red);
+    margin-bottom: 0.75rem;
+}
+
+.jg-status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}

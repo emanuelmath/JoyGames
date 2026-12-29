@@ -3,6 +3,17 @@
 
     window.JoyGames = window.JoyGames || {};
 
+    var VALID_TYPES = {
+        success: "success",
+        error: "error",
+        warning: "warning",
+        info: "info"
+    };
+
+    var reducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (window.toastr) {
         window.toastr.options = {
             closeButton: true,
@@ -11,7 +22,10 @@
             preventDuplicates: true,
             escapeHtml: true,
             positionClass: "toast-bottom-right",
-            timeOut: 4000
+            timeOut: 4000,
+            extendedTimeOut: 1500,
+            showDuration: reducedMotion ? 0 : 200,
+            hideDuration: reducedMotion ? 0 : 180
         };
     }
 
@@ -20,8 +34,9 @@
             return;
         }
 
-        if (window.toastr && typeof window.toastr[type] === "function") {
-            window.toastr[type](message, title || "");
+        var normalizedType = VALID_TYPES[type] || "info";
+        if (window.toastr && typeof window.toastr[normalizedType] === "function") {
+            window.toastr[normalizedType](message, title || "");
         }
     }
 

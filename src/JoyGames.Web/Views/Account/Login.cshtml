@@ -1,0 +1,58 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/authentication.css" asp-append-version="true" />
+}
+
+<section class="jg-auth-wrapper">
+    <div class="jg-auth-card">
+        <header class="jg-auth-header">
+            <h1 class="jg-title-section mb-1">Iniciar sesión</h1>
+            <p class="jg-subtitle mb-0">Accede con tu cuenta de JoyGames.</p>
+        </header>
+
+        <form asp-controller="Account" asp-action="Login" method="post">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="jg-alert jg-alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="Identifier">Usuario o correo electrónico</label>
+                <input class="form-control jg-input"
+                       asp-for="Identifier"
+                       autocomplete="username"
+                       placeholder="usuario o correo@example.com" />
+                <span class="jg-field-error" asp-validation-for="Identifier"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="Password">Contraseña</label>
+                <input class="form-control jg-input"
+                       asp-for="Password"
+                       autocomplete="current-password" />
+                <span class="jg-field-error" asp-validation-for="Password"></span>
+            </div>
+
+            <div class="form-check mb-4">
+                <input class="form-check-input" asp-for="RememberMe" />
+                <label class="form-check-label" asp-for="RememberMe">Mantener sesión iniciada</label>
+            </div>
+
+            <button class="jg-btn jg-btn-primary w-100" type="submit">
+                <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                <span>Entrar</span>
+            </button>
+        </form>
+
+        <div class="jg-auth-footer">
+            <span>¿Aún no tienes cuenta?</span>
+            <a asp-controller="Account" asp-action="Register">Crear cuenta</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

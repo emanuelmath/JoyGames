@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Página no encontrada";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/status.css" asp-append-version="true" />
+}
+
+<section class="jg-status-wrapper">
+    <div class="jg-status-card">
+        <span class="jg-status-code">404</span>
+        <h1 class="jg-title-section mb-2">Contenido no encontrado</h1>
+        <p class="jg-subtitle mb-0">El recurso que solicitaste no existe.</p>
+
+        <div class="jg-status-actions">
+            <a class="jg-btn jg-btn-primary" asp-controller="Catalog" asp-action="Index">Explorar catálogo</a>
+            <a class="jg-btn jg-btn-ghost" asp-controller="Home" asp-action="Index">Volver al inicio</a>
+        </div>
+    </div>
+</section>

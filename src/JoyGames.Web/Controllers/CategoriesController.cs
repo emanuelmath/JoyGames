@@ -1,59 +1,60 @@
 ﻿using JoyGames.Web.Models.ViewModels;
 using JoyGames.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace JoyGames.Web.Controllers
+namespace JoyGames.Web.Controllers;
+
+[Authorize(Roles = "Admin,Operator,Supervisor")]
+public class CategoriesController : Controller
 {
-    public class CategoriesController : Controller
+    [HttpGet]
+    public IActionResult Index()
     {
-        [HttpGet]
-        public IActionResult Index()
-        {
-            var categories = SampleCatalogProvider.GetAllCategories();
-            return View(categories);
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Save(CategoryFormViewModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                var firstError = ModelState.Values
-                    .SelectMany(v => v.Errors)
-                    .Select(e => e.ErrorMessage)
-                    .FirstOrDefault() ?? "Revisa el nombre de la categoría.";
-
-                TempData["ToastError"] = firstError;
-                return RedirectToAction(nameof(Index));
-            }
-
-            SampleCatalogProvider.SaveCategory(model);
-            TempData["ToastSuccess"] = model.Id > 0
-                ? "Categoría actualizada correctamente."
-                : "Categoría registrada correctamente.";
-
-            return RedirectToAction(nameof(Index));
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Delete([FromBody] DeleteIntRequest request)
-        {
-            if (request is null || request.Id <= 0)
-            {
-                return BadRequest(new { message = "Identificador de categoría no válido." });
-            }
-
-            var deleted = SampleCatalogProvider.DeleteCategory(request.Id);
-            if (!deleted)
-            {
-                return NotFound(new { message = "La categoría no existe." });
-            }
-
-            return Ok(new { message = "Categoría eliminada correctamente." });
-        }
-
-        public sealed record DeleteIntRequest(int Id);
+        var categories = SampleCatalogProvider.GetAllCategories();
+        return View(categories);
     }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Save([FromBody] CategoryFormViewModel? model)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            var firstError = ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage)
+                .FirstOrDefault() ?? "Revisa el nombre de la categoría.";
+
+            return BadRequest(new { message = firstError });
+        }
+
+        var (success, statusCode, message, item) = SampleCatalogProvider.SaveCategory(model);
+        if (!success)
+        {
+            return StatusCode(statusCode, new { message });
+        }
+
+        return Ok(new { message, item, isNew = model.Id <= 0 });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Delete([FromBody] DeleteIntRequest? request)
+    {
+        if (request is null || request.Id <= 0)
+        {
+            return BadRequest(new { message = "Identificador de categoría no válido." });
+        }
+
+        var (success, statusCode, message) = SampleCatalogProvider.DeleteCategory(request.Id);
+        if (!success)
+        {
+            return StatusCode(statusCode, new { message });
+        }
+
+        return Ok(new { message });
+    }
+
+    public sealed record DeleteIntRequest(int Id);
 }

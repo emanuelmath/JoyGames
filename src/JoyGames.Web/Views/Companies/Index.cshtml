@@ -1,4 +1,4 @@
-﻿@model IReadOnlyList<CompanyItemViewModel>
+@model IReadOnlyList<CompanyItemViewModel>
 @{
     ViewData["Title"] = "Compañías";
 }
@@ -20,7 +20,10 @@
 
 <section class="jg-surface-panel">
     <div class="table-responsive">
-        <table id="jgCompaniesTable" class="table align-middle w-100" data-jg-datatable>
+        <table id="jgCompaniesTable"
+               class="table align-middle w-100"
+               data-jg-datatable
+               data-delete-url="@Url.Action("Delete", "Companies")">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -33,7 +36,7 @@
             <tbody>
                 @foreach (var company in Model)
                 {
-                    <tr>
+                    <tr data-company-row-id="@company.Id">
                         <td>@company.Id</td>
                         <td class="fw-semibold">@company.Name</td>
                         <td>@company.Country</td>
@@ -43,15 +46,17 @@
                                 <button class="jg-btn jg-btn-ghost jg-btn-icon"
                                         type="button"
                                         title="Editar"
+                                        aria-label="Editar @company.Name"
                                         data-jg-edit-company
                                         data-company-id="@company.Id"
                                         data-company-name="@company.Name"
                                         data-company-country="@company.Country">
                                     <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
                                 </button>
-                                <button class="jg-btn jg-btn-ghost jg-btn-icon text-danger"
+                                <button class="jg-btn jg-btn-ghost jg-btn-icon jg-btn-icon-danger"
                                         type="button"
                                         title="Eliminar"
+                                        aria-label="Eliminar @company.Name"
                                         data-jg-delete-company
                                         data-company-id="@company.Id"
                                         data-company-name="@company.Name"
@@ -67,28 +72,29 @@
     </div>
 </section>
 
-<div class="modal fade" id="jgCompanyModal" tabindex="-1" aria-labelledby="jgCompanyModalTitle" aria-hidden="true">
+<div class="modal fade jg-modal" id="jgCompanyModal" tabindex="-1" aria-labelledby="jgCompanyModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content jg-modal-content">
-            <form asp-controller="Companies" asp-action="Save" method="post">
-                <div class="modal-header jg-modal-header">
-                    <h2 class="modal-title jg-title-card" id="jgCompanyModalTitle">Nueva compañía</h2>
+        <div class="modal-content">
+            <form id="jgCompanyForm" asp-controller="Companies" asp-action="Save" method="post" novalidate>
+                <div class="modal-header">
+                    <h2 class="modal-title" id="jgCompanyModalTitle">Nueva compañía</h2>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
+                    <div id="jgCompanyFormError" class="jg-alert jg-alert-danger d-none" role="alert"></div>
                     <input type="hidden" id="CompanyId" name="Id" value="0" />
                     <div class="mb-3">
                         <label class="form-label" for="CompanyName">Nombre de la compañía</label>
-                        <input class="form-control jg-input" id="CompanyName" name="Name" required maxlength="120" />
+                        <input class="form-control jg-input" id="CompanyName" name="Name" required maxlength="100" />
                     </div>
                     <div class="mb-0">
                         <label class="form-label" for="CompanyCountry">País de origen</label>
-                        <input class="form-control jg-input" id="CompanyCountry" name="Country" required maxlength="100" />
+                        <input class="form-control jg-input" id="CompanyCountry" name="Country" required maxlength="80" />
                     </div>
                 </div>
-                <div class="modal-footer jg-modal-footer">
+                <div class="modal-footer">
                     <button type="button" class="jg-btn jg-btn-ghost" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="jg-btn jg-btn-primary">Guardar</button>
+                    <button type="submit" id="jgCompanySubmitBtn" class="jg-btn jg-btn-primary">Guardar</button>
                 </div>
             </form>
         </div>

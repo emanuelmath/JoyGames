@@ -1,4 +1,4 @@
-﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 @{
     var antiforgeryTokens = Antiforgery.GetAndStoreTokens(Context);
     var pageTitle = ViewData["Title"] as string;
@@ -29,8 +29,10 @@
     <link rel="stylesheet" href="~/css/components/cards.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/components/forms.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/components/modals.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components/dropdowns.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components/confirm-modal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components/alerts.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/vendor/overrides.css" asp-append-version="true" />
-
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
@@ -49,6 +51,7 @@
     </main>
 
     <partial name="_Footer" />
+    <partial name="_ConfirmModal" />
 
     <script src="~/lib/jquery/dist/jquery.min.js" asp-append-version="true"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
@@ -60,7 +63,8 @@
     <script src="~/js/core/notifications.js" asp-append-version="true"></script>
     <script src="~/js/core/http.js" asp-append-version="true"></script>
     <script src="~/js/layout/navigation.js" asp-append-version="true"></script>
-
+    <script src="~/js/components/datatable.js" asp-append-version="true"></script>
+    <script src="~/js/components/confirm-modal.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

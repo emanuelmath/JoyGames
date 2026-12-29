@@ -1,5 +1,6 @@
 ﻿using JoyGames.Web.Models.ViewModels;
 using JoyGames.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JoyGames.Web.Controllers
@@ -7,6 +8,7 @@ namespace JoyGames.Web.Controllers
     public class ContactsController : Controller
     {
         [HttpGet]
+        [Authorize(Roles = "Admin,Operator,Supervisor,Technician")]
         public IActionResult Index()
         {
             var contacts = SampleCatalogProvider.GetAllContacts();
@@ -14,6 +16,7 @@ namespace JoyGames.Web.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public IActionResult Send()
         {
             return View(new ContactFormViewModel());
@@ -21,6 +24,7 @@ namespace JoyGames.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [AllowAnonymous]
         public IActionResult Send(ContactFormViewModel model)
         {
             if (!ModelState.IsValid)
@@ -29,12 +33,14 @@ namespace JoyGames.Web.Controllers
             }
 
             SampleCatalogProvider.AddContact(model);
-            TempData["ToastSuccess"] = "Tu mensaje fue enviado. Pronto te responderemos.";
+            TempData["FlashType"] = "success";
+            TempData["FlashMessage"] = "Tu mensaje fue enviado. Pronto te responderemos.";
             return RedirectToAction(nameof(Send));
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Operator,Supervisor,Technician")]
         public IActionResult MarkAnswered([FromBody] MarkContactRequest request)
         {
             if (request is null || request.Id == Guid.Empty)

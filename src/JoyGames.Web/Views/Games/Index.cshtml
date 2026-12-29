@@ -55,23 +55,26 @@
                         <td>@game.SoldCopies.ToString("N0")</td>
                         <td>
                             <div class="jg-table-actions">
-                                <a class="jg-btn jg-btn-ghost jg-btn-icon"
+                                <a class="jg-btn-icon jg-btn-icon-info"
                                    asp-controller="Games"
                                    asp-action="Details"
                                    asp-route-id="@game.Id"
-                                   title="Ver ficha">
+                                   title="Ver ficha"
+                                   aria-label="Ver ficha de @game.Title">
                                     <i class="fa-solid fa-eye" aria-hidden="true"></i>
                                 </a>
-                                <a class="jg-btn jg-btn-ghost jg-btn-icon"
+                                <a class="jg-btn jg-btn-ghost jg-btn-icon jg-btn-icon-danger"
                                    asp-controller="Games"
                                    asp-action="Edit"
                                    asp-route-id="@game.Id"
-                                   title="Editar">
+                                   title="Editar"
+                                   aria-label="Editar @game.Title">
                                     <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
                                 </a>
-                                <button class="jg-btn jg-btn-ghost jg-btn-icon text-danger"
+                                <button class="jg-btn jg-btn-ghost jg-btn-icon jg-btn-icon-danger"
                                         type="button"
                                         title="Eliminar"
+                                        aria-label="Eliminar @game.Title"
                                         data-jg-delete-game
                                         data-game-id="@game.Id"
                                         data-game-title="@game.Title"
