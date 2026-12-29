@@ -6,10 +6,25 @@ namespace JoyGames.Infrastructure.Services
 {
     public class LocalFileStorageService(IOptions<StorageOptions> options) : IFileStorageService
     {
-        public async Task DeleteAsync(string fileName, string folder, CancellationToken cancellationToken = default)
+        public Task DeleteAsync(string fileName, string folder, CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
+            cancellationToken.ThrowIfCancellationRequested();
+
+            var storage = options.Value;
+            string filePath = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                storage.BasePath,
+                folder,
+                Path.GetFileName(fileName));
+
+            if (File.Exists(filePath))
+            {
+                File.Delete(filePath);
+            }
+
+            return Task.CompletedTask;
         }
+
 
         public async Task<string> SaveAsync(Stream fileStream, string fileName, string folder, CancellationToken cancellationToken = default)
         {
